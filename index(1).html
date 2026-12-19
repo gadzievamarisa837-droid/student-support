@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3fc">
+  <title>Лицей № 43 — поддержка учащихся</title>
+  <style>
+    :root {
+      --bg: #F7F3FC;
+      --lavender: #DCCEF2;
+      --lilac: #B9A2DC;
+      --accent: #78618F;
+      --deep: #55476B;
+      --text: #51485e;
+      --white: #ffffff;
+      --line: #e9e0f2;
+      --shadow: 0 12px 34px rgba(91, 69, 119, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 210px; }
+    .brand-mark {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 14px; background: var(--lavender); color: var(--accent);
+      font-size: 23px;
+    }
+    .brand strong { display: block; color: var(--deep); font-size: 17px; line-height: 1.25; }
+    .brand small { color: var(--accent); font-size: 12px; }
+    .nav-links { display: flex; align-items: center; gap: 23px; font-size: 14px; color: #675a78; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-toggle { display: none; border: 0; background: var(--lavender); color: var(--deep); border-radius: 10px; padding: 8px 12px; }
+    .hero { padding: 54px 0 28px; }
+    .hero-card {
+      overflow: hidden; border-radius: 28px; padding: clamp(28px, 5vw, 58px);
+      background: linear-gradient(130deg, #eee6f8 0%, #e4d8f2 55%, #f4eef9 100%);
+      display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 35px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-block; padding: 7px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.72); color: var(--accent);
+      font-size: 11px; font-weight: 800; letter-spacing: .09em;
+    }
+    h1 { color: var(--deep); font-size: clamp(38px, 6vw, 64px); line-height: 1.05; margin: 18px 0 12px; letter-spacing: -.04em; }
+    .hero h2 { margin: 0 0 14px; color: var(--accent); font-size: clamp(20px, 3vw, 27px); font-weight: 600; }
+    .hero p { max-width: 560px; margin: 0 0 25px; color: #655a73; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: white; border: 0; border-radius: 13px;
+      padding: 13px 20px; font-weight: 700; cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { background: var(--deep); transform: translateY(-2px); }
+    .hero-art {
+      min-height: 260px; border-radius: 24px; background: rgba(255,255,255,.48);
+      display: grid; place-items: center; position: relative; overflow: hidden;
+    }
+    .hero-art:before, .hero-art:after {
+      content: ""; position: absolute; border-radius: 50%; background: rgba(185,162,220,.34);
+    }
+    .hero-art:before { width: 220px; height: 220px; right: -45px; top: -65px; }
+    .hero-art:after { width: 170px; height: 170px; left: -48px; bottom: -70px; }
+    .illustration { position: relative; z-index: 1; text-align: center; color: var(--accent); }
+    .illustration .big { font-size: 100px; line-height: 1.2; }
+    .illustration strong { display: block; color: var(--deep); font-size: 17px; }
+    section { padding: 34px 0; }
+    .section-heading { text-align: center; margin: 0 auto 26px; max-width: 650px; }
+    .section-heading h2 { color: var(--deep); font-size: clamp(26px, 4vw, 35px); margin: 0 0 8px; }
+    .section-heading p { margin: 0; color: #786d85; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: var(--white); padding: 23px 20px; border: 1px solid #eee7f5;
+      border-radius: 19px; box-shadow: 0 7px 22px rgba(91,69,119,.045);
+    }
+    .card-icon {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border-radius: 15px; background: #f0e9f8; color: var(--accent); font-size: 24px;
+      margin-bottom: 15px;
+    }
+    .card h3 { color: var(--deep); font-size: 17px; margin: 0 0 7px; }
+    .card p { color: #786d85; font-size: 14px; margin: 0; }
+    .about-panel {
+      background: white; border: 1px solid var(--line); border-radius: 23px;
+      padding: clamp(24px, 4vw, 38px); display: grid; grid-template-columns: 1fr 1fr;
+      gap: 28px; align-items: center;
+    }
+    .about-panel h2 { color: var(--deep); margin: 0 0 10px; font-size: 28px; }
+    .about-panel p { margin: 0; color: #756a82; }
+    .quote {
+      border-radius: 18px; padding: 24px; background: #eee6f8;
+      color: var(--deep); font-size: 19px; font-weight: 600;
+    }
+    .resource-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .resource { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 21px; }
+    .resource h3 { margin: 0 0 7px; color: var(--deep); font-size: 16px; }
+    .resource p { margin: 0; color: #786d85; font-size: 14px; }
+    .contact-wrap {
+      display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px; align-items: start;
+    }
+    .contact-note {
+      background: #e9e0f4; padding: 28px; border-radius: 22px; color: var(--deep);
+    }
+    .contact-note h2 { margin: 0 0 10px; font-size: 27px; }
+    .contact-note p { margin: 0 0 12px; color: #6c5d7d; }
+    form { background: white; padding: 26px; border: 1px solid var(--line); border-radius: 22px; }
+    label { display: block; color: var(--deep); font-weight: 650; font-size: 13px; margin: 0 0 6px; }
+    input, select, textarea {
+      width: 100%; border: 1px solid #e4d9ef; background: #fcfaff;
+      border-radius: 11px; padding: 12px 13px; color: var(--text); outline: none;
+      margin-bottom: 15px;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--lilac); box-shadow: 0 0 0 3px rgba(185,162,220,.18); }
+    textarea { min-height: 115px; resize: vertical; }
+    .form-hint { color: #8a8095; font-size: 12px; margin: 10px 0 0; }
+    .success { display: none; margin-top: 14px; padding: 12px; background: #edf7ef; color: #386445; border-radius: 10px; font-size: 14px; }
+    footer { margin-top: 35px; background: var(--accent); color: white; padding: 28px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    footer p { margin: 3px 0 0; color: #eee6f6; font-size: 13px; }
+    .top-link { color: white; font-size: 13px; }
+    @media (max-width: 850px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 13px; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 28px, 1100px); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        background: white; padding: 16px 22px 20px; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .hero { padding-top: 24px; }
+      .hero-card { grid-template-columns: 1fr; padding: 27px 22px; gap: 22px; }
+      .hero-art { min-height: 190px; }
+      .illustration .big { font-size: 75px; }
+      .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .card { padding: 17px 14px; }
+      .about-panel, .contact-wrap { grid-template-columns: 1fr; }
+      .resource-list { grid-template-columns: 1fr; }
+      section { padding: 25px 0; }
+    }
+    @media (max-width: 390px) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Лицей номер 43 — главная">
+        <span class="brand-mark">✦</span>
+        <span><strong>Лицей № 43</strong><small>Центр поддержки учащихся</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Главная</a>
+        <a href="#about">О проекте</a>
+        <a href="#support">Виды поддержки</a>
+        <a href="#resources">Полезное</a>
+        <a href="#contact">Обратиться за помощью</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <span class="eyebrow">ПЛАТФОРМА ПОДДЕРЖКИ УЧАЩИХСЯ</span>
+            <h1>Ты не один!</h1>
+            <h2>Поддержка начинается здесь.</h2>
+            <p>Добро пожаловать на сайт поддержки учащихся Лицея № 43. Здесь можно найти полезные материалы, узнать, куда обратиться за помощью, и поделиться своим вопросом.</p>
+            <a class="button" href="#contact">Получить поддержку <span>→</span></a>
+          </div>
+          <div class="hero-art" aria-label="Иллюстрация поддержки и общения">
+            <div class="illustration">
+              <div class="big">☁ ♡</div>
+              <strong>Учимся. Растём. Поддерживаем.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="about-panel">
+          <div>
+            <h2>О проекте</h2>
+            <p>Этот сайт создан для того, чтобы учащимся было проще находить поддержку и полезную информацию. Здесь собраны материалы об учёбе, общении, школьной жизни и возможностях обратиться к взрослым, которые могут помочь.</p>
+          </div>
+          <div class="quote">«Просить о помощи — нормально. Важно знать, что рядом есть люди, готовые выслушать».</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Чем мы можем помочь?</h2>
+          <p>Выбери направление, которое сейчас для тебя актуально.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">📚</div>
+            <h3>Учебная поддержка</h3>
+            <p>Полезные советы по организации учёбы, подготовке к занятиям и работе с учебными материалами.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">♡</div>
+            <h3>Эмоциональная поддержка</h3>
+            <p>Информация о том, как справляться с переживаниями и к кому можно обратиться за разговором.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💬</div>
+            <h3>Задать вопрос</h3>
+            <p>Можно написать вопрос или описать ситуацию, в которой нужна помощь или совет.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🤝</div>
+            <h3>Поддержка в лицее</h3>
+            <p>Подсказки, к кому обратиться в лицее: классному руководителю, куратору или другому доверенному взрослому.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Полезные материалы</h2>
+          <p>Небольшие подсказки, которые могут пригодиться в школьной жизни.</p>
+        </div>
+        <div class="resource-list">
+          <article class="resource">
+            <h3>Как организовать учёбу</h3>
+            <p>Разделяй большие задания на небольшие шаги, записывай важные дела и оставляй время на отдых.</p>
+          </article>
+          <article class="resource">
+            <h3>Как попросить о помощи</h3>
+            <p>Можно начать с простых слов: «Мне нужна помощь» или «Можно поговорить с вами о том, что меня беспокоит?»</p>
+          </article>
+          <article class="resource">
+            <h3>К кому обратиться</h3>
+            <p>Если вопрос связан с учёбой или школьной ситуацией, поговори с классным руководителем или другим взрослым, которому доверяешь.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Обратиться за помощью</h2>
+          <p>Расскажи, с каким вопросом ты столкнулся.</p>
+        </div>
+        <div class="contact-wrap">
+          <div class="contact-note">
+            <h2>Твой вопрос важен</h2>
+            <p>Ты можешь воспользоваться формой, чтобы подготовить обращение.</p>
+            <p><strong>Важно:</strong> если нужна срочная помощь или ты не чувствуешь себя в безопасности, обратись лично к родителю, учителю или другому взрослому, которому доверяешь.</p>
+          </div>
+          <form id="supportForm">
+            <label for="studentName">Имя (необязательно)</label>
+            <input id="studentName" name="studentName" type="text" placeholder="Как к тебе обращаться?">
+            <label for="topic">Тема обращения</label>
+            <select id="topic" name="topic" required>
+              <option value="">Выбери тему</option>
+              <option>Вопросы по учёбе</option>
+              <option>Нужен совет или поддержка</option>
+              <option>Сложности в общении</option>
+              <option>Другой вопрос</option>
+            </select>
+            <label for="message">Твоё сообщение</label>
+            <textarea id="message" name="message" placeholder="Напиши, чем мы можем помочь..." required></textarea>
+            <button class="button" type="submit">Подготовить обращение →</button>
+            <p class="form-hint">Демонстрационная форма: сообщение пока не отправляется и не сохраняется на сервере. Не указывай здесь пароли, адрес или другие личные данные.</p>
+            <div class="success" id="successMessage" role="status">Форма работает в демонстрационном режиме. Чтобы обращение действительно дошло до сотрудников лицея, сайту нужно подключить безопасный сервис отправки.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Лицей № 43</strong><p>Сайт поддержки учащихся</p></div>
+      <a class="top-link" href="#home">Вернуться наверх ↑</a>
+      <p>© <span id="year"></span> Лицей № 43</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('supportForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      document.getElementById('successMessage').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
